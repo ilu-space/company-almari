@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almari — Your closet, someone's wishlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #D4447C;
+    --pink-light: #f06ea0;
+    --pink-dark: #b03367;
+    --cream: #FFF0E5;
+    --cream-dark: #ffe3cc;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #6b6b80;
+    --border: #f0d9cc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--pink);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span {
+    color: var(--text);
+    font-size: 0.5rem;
+    vertical-align: super;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: 2px;
+  }
+
+  .nav-cta {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .nav-cta:hover { background: var(--pink-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff8f3 0%, var(--cream) 50%, #fce8f2 100%);
+    padding: 100px 24px 60px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,68,124,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,68,124,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1.5px solid var(--border);
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--pink);
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(212,68,124,0.1);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .btn-primary {
+    background: var(--pink);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(212,68,124,0.35);
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--pink-dark); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(212,68,124,0.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--pink);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid var(--pink);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { background: var(--pink); color: white; transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .phone-mockup {
+    width: 260px;
+    height: 520px;
+    background: white;
+    border-radius: 36px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.15), 0 0 0 8px #f0d9cc;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #fff8f3 0%, white 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px 14px;
+  }
+
+  .phone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .phone-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--pink);
+  }
+
+  .phone-search {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .phone-cats {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .phone-cat {
+    background: var(--pink);
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .phone-cat.ghost {
+    background: var(--cream);
+    color: var(--text-muted);
+  }
+
+  .phone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .phone-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .phone-card-img {
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+  }
+
+  .phone-card-info {
+    padding: 6px 7px;
+  }
+
+  .phone-card-name {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .phone-card-price {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin-top: 1px;
+  }
+
+  .phone-card-badge {
+    position: absolute;
+    top: 6px; right: 6px;
+    background: white;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+
+  .floating-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    z-index: 3;
+    animation: floatBob 3s ease-in-out infinite;
+  }
+
+  .floating-card.left {
+    left: -30px;
+    top: 120px;
+    animation-delay: 0.5s;
+  }
+
+  .floating-card.right {
+    right: -24px;
+    bottom: 140px;
+    animation-delay: 1.2s;
+  }
+
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .floating-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+
+  /* TWO SIDES SECTION */
+  .two-sides {
+    padding: 100px 24px;
+    background: white;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+
+  .section-header h2 {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .section-header p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .two-sides-grid {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .side-card {
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .side-card.seller {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 100%);
+    color: white;
+  }
+
+  .side-card.buyer {
+    background: linear-gradient(135deg, var(--cream) 0%, #fce8f2 100%);
+    color: var(--text);
+  }
+
+  .side-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+
+  .side-card.seller::before { background: var(--pink); }
+  .side-card.buyer::before { background: var(--pink); }
+
+  .side-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .side-card h3 {
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .side-card.seller h3 { color: white; }
+
+  .side-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    opacity: 0.85;
+  }
+
+  .side-steps {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+
+  .side-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .seller .step-num {
+    background: rgba(212,68,124,0.25);
+    color: var(--pink-light);
+  }
+
+  .buyer .step-num {
+    background: var(--pink);
+    color: white;
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--pink);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+  .btn-pink-solid {
+    background: var(--pink);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(212,68,124,0.35);
+  }
+
+  .btn-pink-solid:hover { background: var(--pink-dark); transform: translateY(-2px); }
+
+  /* FEATURES */
+  .features {
+    padding: 100px 24px;
+    background: linear-gradient(180deg, var(--cream) 0%, #fff8f3 100%);
+  }
+
+  .features-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    border: 1.5px solid var(--border);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(212,68,124,0.12);
+    border-color: rgba(212,68,124,0.3);
+  }
+
+  .feature-icon {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    display: block;
+    line-height: 1;
+  }
+
+  .feature-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .feature-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* TRUST SECTION */
+  .trust {
+    padding: 100px 24px;
+    background: white;
+  }
+
+  .trust-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 64px;
+  }
+
+  .trust-block {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trust-block::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 100px; height: 100px;
+    background: var(--pink);
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .trust-block-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .trust-block h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .trust-block p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .trust-highlight {
+    margin-top: 60px;
+    background: linear-gradient(135deg, var(--text) 0%, #2d1b3d 100%);
+    border-radius: 24px;
+    padding: 56px 48px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .trust-highlight h2 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .trust-highlight p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  .trust-checklist {
+    list-style: none;
+  }
+
+  .trust-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .check-icon {
+    width: 22px; height: 22px;
+    background: rgba(212,68,124,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    color: var(--pink-light);
+    margin-top: 1px;
+  }
+
+  /* ETHNIC SPOTLIGHT */
+  .ethnic-spotlight {
+    padding: 100px 24px;
+    background: linear-gradient(135deg, #fce8f2 0%, var(--cream) 60%, white 100%);
+  }
+
+  .ethnic-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  .ethnic-cats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .ethnic-cat {
+    background: white;
+    border-radius: 18px;
+    padding: 28px 16px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .ethnic-cat:hover {
+    transform: translateY(-4px);
+    border-color: var(--pink);
+    box-shadow: 0 8px 28px rgba(212,68,124,0.13);
+  }
+
+  .ethnic-cat-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .ethnic-cat-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .ethnic-cat-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .ethnic-promo {
+    margin-top: 40px;
+    background: var(--pink);
+    border-radius: 20px;
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .ethnic-promo-text h3 {
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .ethnic-promo-text p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* FOUNDER NOTE */
+  .founder-note {
+    padding: 100px 24px;
+    background: white;
+  }
+
+  .founder-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .founder-avatar {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 3px solid var(--border);
+  }
+
+  .founder-note blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 28px;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .founder-note blockquote::before {
+    content: '\201C';
+    font-size: 5rem;
+    color: var(--pink);
+    opacity: 0.2;
+    position: absolute;
+    top: -30px;
+    left: -10px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .founder-sig {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .founder-role {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 100px 24px;
+    background: var(--cream);
+  }
+
+  .faq-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .faq-list {
+    margin-top: 48px;
+  }
+
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover { color: var(--pink); }
+
+  .faq-icon {
+    font-size: 1.2rem;
+    color: var(--pink);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    font-style: normal;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  .faq-answer-inner {
+    padding: 0 24px 20px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    padding: 100px 24px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,68,124,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .final-cta-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .final-cta h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  .final-cta p {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: 52px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .cta-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 720px;
+    margin: 0 auto 0;
+  }
+
+  .cta-box {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: left;
+  }
+
+  .cta-box h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+  }
+
+  .cta-box p {
+    font-size: 0.82rem;
+    opacity: 0.7;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .email-form {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .email-form input[type="email"] {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .email-form input[type="email"]::placeholder { color: rgba(255,255,255,0.45); }
+  .email-form input[type="email"]:focus { border-color: var(--pink-light); }
+
+  .email-form button[type="submit"] {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .email-form button[type="submit"]:hover { background: var(--pink-dark); }
+
+  /* FOOTER */
+  footer {
+    background: #111122;
+    color: rgba(255,255,255,0.6);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--pink);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+  }
+
+  .footer-powered {
+    font-size: 0.8rem;
+  }
+
+  .footer-powered a {
+    color: var(--pink-light);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .footer-powered a:hover { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .ethnic-cats { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { order: -1; }
+    .phone-mockup { width: 220px; height: 440px; }
+    .floating-card.left { left: -10px; }
+    .floating-card.right { right: -10px; }
+    .two-sides-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .trust-highlight { grid-template-columns: 1fr; padding: 36px 28px; }
+    .ethnic-cats { grid-template-columns: repeat(2, 1fr); }
+    .cta-two-col { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .side-card { padding: 36px 28px; }
+    .ethnic-promo { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 480px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .ethnic-cats { grid-template-columns: repeat(2, 1fr); }
+    .hero-cta-row { flex-direction: column; align-items: flex-start; }
+    .hero-stats { gap: 20px; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  .fade-up:nth-child(5) { transition-delay: 0.4s; }
+  .fade-up:nth-child(6) { transition-delay: 0.5s; }
+  .fade-up:nth-child(7) { transition-delay: 0.6s; }
+  .fade-up:nth-child(8) { transition-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Almari<span>beta</span></div>
+  <a href="#join" class="nav-cta">Join Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        🪷 India's women-first fashion resale marketplace
+      </div>
+      <h1>Your closet,<br><em>someone's wishlist</em></h1>
+      <p class="hero-sub">Buy and sell pre-loved fashion — from everyday kurtis to once-worn lehengas — in a trusted, beautifully designed marketplace built for Indian women.</p>
+      <div class="hero-cta-row">
+        <a href="#join" class="btn-primary">Start Selling</a>
+        <a href="#join" class="btn-outline">Start Shopping</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-val">₹0</span>
+          <span class="hero-stat-label">Listing fee, always</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">60s</span>
+          <span class="hero-stat-label">To list an item</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">100%</span>
+          <span class="hero-stat-label">Buyer protection</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-logo">Almari</div>
+            <span style="font-size:1.1rem">🔔</span>
+          </div>
+          <div class="phone-search">🔍 Search sarees, lehengas, kurtis...</div>
+          <div class="phone-cats">
+            <span class="phone-cat">Sarees</span>
+            <span class="phone-cat ghost">Lehengas</span>
+            <span class="phone-cat ghost">Kurtis</span>
+          </div>
+          <div class="phone-grid">
+            <div class="phone-card">
+              <div class="phone-card-img">🥻</div>
+              <div class="phone-card-badge">❤️</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Silk Banarasi</div>
+                <div class="phone-card-price">₹ 2,400</div>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-card-img">👗</div>
+              <div class="phone-card-badge">✅</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Anita Dongre</div>
+                <div class="phone-card-price">₹ 4,800</div>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-card-img">🪷</div>
+              <div class="phone-card-badge">⭐</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Bridal Lehenga</div>
+                <div class="phone-card-price">₹ 9,500</div>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-card-img">🧣</div>
+              <div class="phone-card-badge">🔥</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Cotton Salwar</div>
+                <div class="phone-card-price">₹ 680</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card left">
+        <div class="floating-dot"></div>
+        🛡️ Buyer Protected
+      </div>
+      <div class="floating-card right">
+        <div class="floating-dot"></div>
+        📸 Listed in 60s
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — TWO SIDES -->
+<section class="two-sides">
+  <div class="section-header">
+    <div class="section-eyebrow">The Marketplace</div>
+    <h2>For sellers. For buyers.<br>Built for both.</h2>
+    <p>Whether your wardrobe is overflowing or you're hunting for your next statement piece — Almari is where the transaction feels personal.</p>
+  </div>
+  <div class="two-sides-grid">
+    <div class="side-card seller">
+      <span class="side-icon">👗</span>
+      <h3>Sell your pre-loved pieces</h3>
+      <p>Turn clothes collecting dust into money in your pocket. Your Almari profile is your personal mini-boutique — curated, trusted, and beautiful.</p>
+      <ul class="side-steps">
+        <li>
+          <span class="step-num">1</span>
+          <span><strong style="color:white">Snap & list in 60 seconds.</strong> AI auto-fills the brand, category, size, and suggests a price based on real demand data.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span><strong style="color:white">Build your boutique.</strong> Your seller profile showcases your style, reviews, and trust score — buyers follow you like they'd follow an Instagram account.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span><strong style="color:white">Ship easily.</strong> Pre-negotiated rates with Delhivery and Shiprocket — auto-generate labels and track shipments from your dashboard.</span>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <span><strong style="color:white">Get paid safely.</strong> Funds held in escrow and released the moment your buyer confirms receipt. No disputes, no stress.</span>
+        </li>
+      </ul>
+      <a href="#join" class="btn-white">Start Selling Free →</a>
+    </div>
+    <div class="side-card buyer">
+      <span class="side-icon">✨</span>
+      <h3>Discover fashion you'll actually love</h3>
+      <p>Scroll a shoppable style feed tuned to your size, taste, and favorite brands. Find pre-loved pieces at a fraction of their original price.</p>
+      <ul class="side-steps">
+        <li>
+          <span class="step-num">1</span>
+          <span><strong>Set your style profile.</strong> Tell us your size, the brands you love, and the aesthetic you're after — your feed is personalised from day one.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span><strong>Browse verified sellers.</strong> Every seller has a trust score built from transaction history, response time, and buyer reviews — no anonymous listings.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span><strong>Pay securely via UPI.</strong> Funds are held in escrow and only released to the seller after you confirm the item matches its description.</span>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <span><strong>Full refund protection.</strong> Item not as described? Our Buyer Protection Guarantee means you get your money back, no questions asked.</span>
+        </li>
+      </ul>
+      <a href="#join" class="btn-pink-solid">Shop the Feed →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section class="features">
+  <div class="section-header">
+    <div class="section-eyebrow">Platform Features</div>
+    <h2>Everything it takes to make<br>resale feel effortless</h2>
+    <p>Almari is built from the ground up for how Indian women actually shop — mobile-first, community-driven, and secure.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <span class="feature-icon">👗</span>
+      <h3>Your Mini Boutique</h3>
+      <p>Every seller gets a beautiful profile that feels like a curated Instagram shop — showcase your style, build followers, and earn trust through ratings and reviews.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">🛡️</span>
+      <h3>Buyer Protection Guarantee</h3>
+      <p>Secure escrow payments via UPI. Money is only released to the seller after you've received and approved the item. Full refund if it's not as described.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">🪷</span>
+      <h3>Ethnic Wear Marketplace</h3>
+      <p>Dedicated categories for sarees, lehengas, salwar suits, and wedding wear — high-value pieces that deserve a second life after being worn once or twice.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">💡</span>
+      <h3>Smart Pricing Suggestions</h3>
+      <p>AI-powered price recommendations based on brand, condition, age, and demand — so sellers price right and buyers get fair deals.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">📸</span>
+      <h3>One-Tap Listing</h3>
+      <p>Snap a photo, and AI auto-fills the brand, category, size, and suggested description. List an item in under 60 seconds from your phone.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">📦</span>
+      <h3>Integrated Low-Cost Shipping</h3>
+      <p>Pre-negotiated shipping partnerships with Delhivery, Shiprocket, and India Post so sellers can ship affordably with auto-generated labels and tracking.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">✨</span>
+      <h3>Style Feed & Discovery</h3>
+      <p>A social-style feed where you discover items based on your size, favorite brands, and style preferences — like scrolling Instagram, but everything is shoppable.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="feature-icon">✅</span>
+      <h3>Verified Profiles & Trust Scores</h3>
+      <p>Phone verification, Aadhaar-optional verification, and a transparent trust score built from transaction history, response time, and buyer reviews.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ETHNIC SPOTLIGHT -->
+<section class="ethnic-spotlight">
+  <div class="ethnic-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Ethnic Wear First</div>
+      <h2>High-value pieces deserve<br>a second chapter</h2>
+      <p>From the lehenga worn once at a wedding to a silk saree passed down and outgrown — Almari gives Indian ethnic wear the marketplace it deserves.</p>
+    </div>
+    <div class="ethnic-cats">
+      <div class="ethnic-cat">
+        <span class="ethnic-cat-icon">🥻</span>
+        <div class="ethnic-cat-name">Sarees</div>
+        <div class="ethnic-cat-sub">Silk, cotton, georgette</div>
+      </div>
+      <div class="ethnic-cat">
+        <span class="ethnic-cat-icon">🌸</span>
+        <div class="ethnic-cat-name">Lehengas</div>
+        <div class="ethnic-cat-sub">Bridal & party wear</div>
+      </div>
+      <div class="ethnic-cat">
+        <span class="ethnic-cat-icon">👘</span>
+        <div class="ethnic-cat-name">Salwar Suits</div>
+        <div class="ethnic-cat-sub">Daily & festive</div>
+      </div>
+      <div class="ethnic-cat">
+        <span class="ethnic-cat-icon">🧵</span>
+        <div class="ethnic-cat-name">Kurtis</div>
+        <div class="ethnic-cat-sub">Casual to formal</div>
+      </div>
+      <div class="ethnic-cat">
+        <span class="ethnic-cat-icon">💍</span>
+        <div class="ethnic-cat-name">Wedding Wear</div>
+        <div class="ethnic-cat-sub">Designer & bridal</div>
+      </div>
+    </div>
+    <div class="ethnic-promo">
+      <div class="ethnic-promo-text">
+        <h3>🪷 A bridal lehenga shouldn't gather dust</h3>
+        <p>Worn once. Worth thousands. Almari helps it find the next bride who'll love it just as much — at a price that makes sense for everyone.</p>
+      </div>
+      <a href="#join" class="btn-white" style="flex-shrink:0">List Yours Free →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST SIGNALS -->
+<section class="trust">
+  <div class="trust-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Built-in Trust</div>
+      <h2>Your money and your purchase<br>are always protected</h2>
+      <p>Almari is designed so that the first time you use it feels as safe as buying from a trusted friend.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-block">
+        <span class="trust-block-icon">🔒</span>
+        <h3>Escrow Payments via UPI</h3>
+        <p>Payment is collected at checkout but held securely in escrow. It's only transferred to the seller after you've received the item and confirmed it matches the listing. You always stay in control.</p>
+      </div>
+      <div class="trust-block">
+        <span class="trust-block-icon">🪪</span>
+        <h3>Verified Seller Identities</h3>
+        <p>Every seller completes phone verification before listing. Optional Aadhaar verification earns a higher trust badge — visible to buyers before they purchase. No anonymous sellers.</p>
+      </div>
+      <div class="trust-block">
+        <span class="trust-block-icon">↩️</span>
+        <h3>Clear Return & Refund Policy</h3>
+        <p>If the item isn't what was described — wrong size, undisclosed damage, or significantly different from photos — you get a full refund. No circular support tickets, no long waits.</p>
+      </div>
+    </div>
+    <div class="trust-highlight">
+      <div>
+        <h2>Why Almari is different from selling on Instagram or WhatsApp groups</h2>
+        <p>Most Indian women already buy and sell on DMs — but without payment protection, verified identities, or any dispute resolution. Almari brings structure to something that already happens organically.</p>
+      </div>
+      <ul class="trust-checklist">
+        <li>
+          <span class="check-icon">✓</span>
+          <span>Structured escrow — not a bank transfer on faith</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span>Verified profiles — not anonymous DMs</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span>Integrated shipping with tracking — not "I'll courier it"</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span>Dispute resolution built-in — not hoping for goodwill</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span>AI pricing guidance — not guessing what's fair</span>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <span>A permanent seller profile — not a one-off post</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER NOTE -->
+<section class="founder-note">
+  <div class="founder-inner">
+    <div class="founder-avatar">🪷</div>
+    <blockquote>
+      "Every Indian woman I know has a bag of clothes she's been meaning to sell and a wedding to dress for on a budget. We built Almari because that trade should be simple, safe, and feel good — not like a gamble on a stranger's DM."
+    </blockquote>
+    <div class="founder-sig">The Almari Team</div>
+    <div class="founder-role">Building a marketplace for Indian women, by people who understand the wardrobe</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Common Questions</div>
+      <h2>Honest answers to<br>the real questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          Is listing on Almari free?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes, listing is always free. Almari takes a small commission only when a sale is successfully completed — so you never pay to list something that doesn't sell. There are no subscription fees, no featured listing upsells.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What if the buyer says the item wasn't as described?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Buyers have a defined window after delivery to raise a concern. If they flag a legitimate issue — undisclosed damage, wrong size, significantly different from photos — the payment is returned to the buyer. Sellers are protected against frivolous claims through our review and photo verification process. We aim for clear, fair outcomes for both sides.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          How does shipping work for sellers?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Once a sale is confirmed, Almari generates a prepaid shipping label via our partners — Delhivery, Shiprocket, or India Post depending on the pin code. Sellers print or show the label at the nearest drop-off point. Tracking is automatic and visible to both the buyer and seller inside the app.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I negotiate price with the seller?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. Almari has a built-in offer system — you can make an offer below the listed price and the seller can accept, decline, or counter. This keeps negotiation clean and on-platform, so both parties have a record and the Buyer Protection still applies.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Is Almari only for ethnic wear?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">No — you can list western wear, fusion styles, accessories, and more. But we've built dedicated discovery and category features for ethnic wear because that's where Indian women own the most high-value, rarely-worn pieces. It's a starting focus, not a limitation.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          When does Almari launch and how do I get early access?
+          <i class="faq-icon">+</i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We're currently in early access — onboarding our first wave of sellers and buyers in Delhi, Mumbai, Bengaluru, and Hyderabad. Sign up below with your email and we'll reach out to you personally before we open to the public. Early access users help shape the product.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="join">
+  <div class="final-cta-inner">
+    <h2>Join Almari before<br>we open to everyone</h2>
+    <p>We're onboarding our first wave of sellers and shoppers now. Get early access, help shape the platform, and be the first to list — or discover — India's best pre-loved fashion.</p>
+    <div class="cta-two-col">
+      <div class="cta-box">
+        <h3>🛍️ I want to sell</h3>
+        <p>Clear your closet, build your boutique, and earn from clothes you no longer wear.</p>
+        <form class="email-form" data-side="seller">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Claim My Seller Spot →</button>
+        </form>
+      </div>
+      <div class="cta-box">
+        <h3>✨ I want to shop</h3>
+        <p>Discover pre-loved pieces you'll actually wear, at prices that make it an easy yes.</p>
+        <form class="email-form" data-side="buyer">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">Get Buyer Early Access →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Almari</div>
+    <div class="footer-copy">© <span class="year"></span> Almari. All rights reserved.</div>
+    <div class="footer-powered">Powered by <a href="https://madmantra.com" target="_blank" rel="noopener">MadMantra</a></div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.querySelectorAll('.year').forEach(e => e.textContent = new Date().getFullYear());
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll animations
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Email forms
+  document.querySelectorAll('form').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = form.querySelector('input[type="email"]').value;
+      fetch('https://api.madmantra.app/api/landing/almari/signup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email})
+      }).then(function() {
+        form.innerHTML = '<p style="padding:12px;color:#a8f0c6;font-weight:600">Thanks! We will be in touch.</p>';
+      });
+    });
+  });
+</script>
+</body>
+</html>
